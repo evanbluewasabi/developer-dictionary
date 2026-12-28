@@ -18,6 +18,9 @@ with (root / 'dictionary.jsonl').open(encoding='utf-8') as stream:
                 or entry['credit'] not in catalog['credits']
                 or url.scheme != 'https' or not url.hostname):
             raise ValueError(f'Invalid or mismatched entry on line {line}')
+        if entry['credit'] == 'Editorial':
+            if entry.get('reference_scope') not in ('topic', 'background') or not entry['agent_note'].strip():
+                raise ValueError(f'Incomplete editorial record on line {line}')
         seen.add(entry['id'])
     if json.loads(next(stream)) != dict(type='notices', licenses=licenses) or stream.read().strip():
         raise ValueError('License mismatch or extra records')

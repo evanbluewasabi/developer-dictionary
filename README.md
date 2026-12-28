@@ -17,3 +17,9 @@ See Guide & sources in the site for credits and licenses. Each adapted extract r
 Run `python3 validate.py` after editing. This offline check compares every entry, the catalog and license notices. It checks unique IDs and HTTPS URL structure. It does not test network availability or factual accuracy.
 
 The first reference audit revised 646 entries, including missing keyword explanations, cross-reference placeholders and examples cut off before a list. The audit used MDN's English sitemap and documentation source, publisher pages, package indexes and Swift documentation anchors. Automated text overlap checks can reveal missing material but cannot prove semantic correctness. Editorial notes and slang are interpretations with links for context.
+
+## Editorial references
+
+The 373 editorial entries include language notes, informal expressions and code review shorthand. Each has a `reference_scope` field. A **topic reference** addresses the main concept. **Background reading** illustrates the mechanism or practice behind an expression, such as the cascade behind “specificity war”. The linked author may use different wording. Examples and agent checks are editorial guidance. Local team conventions take precedence when interpreting review shorthand.
+
+This pass revised 100 definitions, 16 agent checks and 22 alias lists. It preserved entry IDs. Searches for “sendable” and “posh” still work under the Rust and PowerShell headings Send and pwsh.
