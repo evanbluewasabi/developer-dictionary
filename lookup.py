@@ -22,15 +22,20 @@ def main():
             if args.domain and entry["domain"].casefold() != args.domain.casefold():
                 continue
             names = [entry["term"], *entry["aliases"]]
-            if query in names:
+            if query == entry["term"]:
                 rank = 0
-            elif query.casefold() in [name.casefold() for name in names]:
+            elif query in entry["aliases"]:
                 rank = 1
-            elif args.contains and any(query.casefold() in s.casefold() for s in names + [entry["definition"]]):
+            elif query.casefold() == entry["term"].casefold():
                 rank = 2
+            elif any(query.casefold() == name.casefold() for name in entry["aliases"]):
+                rank = 3
+            elif args.contains and any(query.casefold() in s.casefold() for s in names + [entry["definition"]]):
+                rank = 4
             else:
                 continue
-            matches.append((rank, line))
+            # Prefer an explanation over a reference extract for the same name.
+            matches.append(((rank, not entry["agent_note"]), line))
     for _, line in sorted(matches, key=lambda item: item[0])[:5]:
         sys.stdout.buffer.write(line.encode("utf-8"))
     if not matches:
